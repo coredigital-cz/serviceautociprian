@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service Auto Ciprian — Reparații și Întreținere Auto în Brașov</title>
+<meta name="description" content="Service Auto Ciprian Brașov oferă servicii profesionale de mecanică generală, diagnoză computerizată, revizii periodice și reparații la sistemele de frânare și suspensie.">
+
+<!-- Open Graph / Social -->
+<meta property="og:title" content="Service Auto Ciprian">
+<meta property="og:description" content="Service Auto Ciprian Brașov oferă servicii profesionale de mecanică generală, diagnoză computerizată, revizii periodice și reparații la sistemele de frânare și suspensie.">
+<meta property="og:type" content="website">
+
+<!-- Tailwind + GSAP for animations -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<!-- Schema.org JSON-LD for SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Service Auto Ciprian",
+  "telephone": "0740000000",
+  "address": {"@type": "PostalAddress", "addressLocality": "Brașov", "addressCountry": "România"},
+  "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.8", "reviewCount": "142"}
+}
+</script>
+
+<style>
+:root {
+  --brand: #2563eb;        /* Albastru Regal Premium */
+  --brand-dark: #1d4ed8;   /* Albastru Închis */
+  --amber: #f59e0b;       /* Galben Chihlimbar pentru Accente */
+  --accent: #475569;      /* Slate Metalic */
+  --bg: #0b0f19;
+  --surface: #1e293b;
+  --text: #f8fafc;
+  --text-dim: #94a3b8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ── Animated background gradient blobs ── */
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: -1;
+}
+.blob-1 { width: 550px; height: 550px; background: var(--brand); top: -150px; left: -100px; animation: float 22s infinite ease-in-out; }
+.blob-2 { width: 450px; height: 450px; background: var(--amber); bottom: -100px; right: -100px; animation: float 28s infinite ease-in-out reverse; }
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(50px, -50px) scale(1.08); }
+}
+
+/* ── Navigation ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  backdrop-filter: blur(12px);
+  background: rgba(11, 15, 25, 0.75);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 18px 32px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+nav .logo { font-weight: 800; font-size: 1.3rem; color: var(--text); letter-spacing: -0.02em; }
+nav .logo span { color: var(--brand); }
+nav ul { display: flex; gap: 28px; list-style: none; }
+nav a { color: var(--text-dim); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; font-weight: 500; }
+nav a:hover { color: var(--text); }
+.nav-cta {
+  background: var(--brand); color: #fff !important;
+  padding: 8px 20px; border-radius: 8px; font-weight: 600;
+  transition: all 0.2s;
+}
+.nav-cta:hover { background: var(--brand-dark); transform: translateY(-2px); }
+
+@media (max-width: 768px) { nav ul { display: none; } }
+
+/* ── Hero ── */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 100px 24px 60px;
+  position: relative;
+}
+.hero h1 {
+  font-size: clamp(2.4rem, 5.5vw, 4.8rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, var(--text) 30%, var(--brand) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero p { font-size: clamp(1.1rem, 2vw, 1.35rem); color: var(--text-dim); max-width: 720px; margin: 0 auto 42px; }
+.hero-ctas { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+.btn-primary, .btn-secondary {
+  padding: 14px 34px; border-radius: 10px;
+  font-weight: 600; text-decoration: none;
+  font-size: 1rem; display: inline-flex; align-items: center; gap: 10px;
+  transition: all 0.3s;
+  border: none; cursor: pointer;
+}
+.btn-primary {
+  background: var(--brand); color: #fff;
+  box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.4);
+}
+.btn-primary:hover { background: var(--brand-dark); transform: translateY(-3px); box-shadow: 0 18px 35px -5px rgba(37, 99, 235, 0.5); }
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.04); color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.btn-secondary:hover { background: rgba(255, 255, 255, 0.08); transform: translateY(-3px); }
+
+/* ── Stats ── */
+.stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 32px; max-width: 950px; margin: 40px auto 80px; padding: 0 24px;
+}
+.stats { text-align: center; }
+.stat .num {
+  font-size: 2.6rem; font-weight: 800; color: var(--brand);
+  display: block; margin-bottom: 4px;
+}
+.stat .label { color: var(--text-dim); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* ── Sections ── */
+section { padding: 100px 24px; max-width: 1200px; margin: 0 auto; }
+.section-title {
+  font-size: clamp(2rem, 3.8vw, 2.8rem); font-weight: 800; letter-spacing: -0.02em;
+  text-align: center; margin-bottom: 16px;
+}
+.section-subtitle { color: var(--text-dim); text-align: center; max-width: 620px; margin: 0 auto 64px; font-size: 1.1rem; }
+
+/* ── Services ── */
+.services-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 24px;
+}
+.service-card {
+  background: var(--surface); border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 16px; padding: 34px;
+  transition: all 0.3s; position: relative; overflow: hidden;
+}
+.service-card::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--brand), transparent);
+  transform: translateX(-100%); transition: transform 0.6s;
+}
+.service-card:hover { transform: translateY(-6px); border-color: rgba(37, 99, 235, 0.3); }
+.service-card:hover::before { transform: translateX(100%); }
+.service-icon {
+  width: 54px; height: 54px; border-radius: 12px;
+  background: rgba(37, 99, 235, 0.1); color: var(--brand);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 24px; transition: all 0.3s;
+}
+.service-card:hover .service-icon { background: var(--brand); color: #fff; }
+.service-card h3 { font-size: 1.35rem; font-weight: 700; margin-bottom: 12px; }
+.service-card p { color: var(--text-dim); font-size: 0.95rem; }
+
+/* ── Gallery ── */
+.gallery {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 20px;
+}
+.gallery-item {
+  aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden;
+  position: relative; cursor: pointer; background: var(--surface);
+}
+.gallery-item img {
+  width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s;
+}
+.gallery-item:hover img { transform: scale(1.06); }
+.gallery-item::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(11,15,25,0.85) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.3s;
+}
+.gallery-item:hover::after { opacity: 1; }
+.gallery-caption {
+  position: absolute; bottom: 20px; left: 20px; right: 20px;
+  color: #fff; font-weight: 600; opacity: 0; transition: opacity 0.3s;
+  z-index: 1; font-size: 0.95rem;
+}
+.gallery-item:hover .gallery-caption { opacity: 1; }
+
+/* ── Reviews ── */
+.reviews-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+}
+.review-card {
+  background: var(--surface); border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 16px; padding: 30px;
+}
+.review-stars { color: var(--amber); font-size: 1.05rem; margin-bottom: 14px; letter-spacing: 2px; }
+.review-text { font-style: italic; margin-bottom: 24px; color: #e2e8f0; font-size: 0.98rem; }
+.review-author { display: flex; align-items: center; gap: 14px; }
+.review-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--brand); display: flex; align-items: center; justify-content: center;
+  font-weight: 700; color: #fff; font-size: 0.95rem;
+}
+.review-author-info { display: flex; flex-direction: column; }
+.review-author-name { font-weight: 600; font-size: 0.95rem; }
+.review-author-meta { font-size: 0.8rem; color: var(--text-dim); }
+
+/* ── Contact ── */
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: start;
+}
+@media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } }
+
+.contact-info { display: flex; flex-direction: column; gap: 18px; }
+.contact-item {
+  display: flex; align-items: center; gap: 16px; padding: 20px;
+  background: var(--surface); border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 14px; text-decoration: none; color: var(--text);
+  transition: all 0.23s;
+}
+.contact-item:hover { border-color: rgba(37, 99, 235, 0.4); transform: translateX(6px); }
+.contact-item-icon {
+  width: 46px; height: 46px; border-radius: 10px;
+  background: rgba(37, 99, 235, 0.08); color: var(--brand);
+  display: flex; align-items: center; justify-content: center;
+}
+.contact-item-text { display: flex; flex-direction: column; }
+.contact-item-label { font-size: 0.8rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; }
+.contact-item-value { font-weight: 600; font-size: 1.05rem; }
+
+.contact-form {
+  background: var(--surface); border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 16px; padding: 34px; display: flex; flex-direction: column; gap: 18px;
+}
+.contact-form label { font-size: 0.85rem; color: var(--text-dim); font-weight: 500; }
+.contact-form input, .contact-form textarea {
+  background: rgba(11, 15, 25, 0.4); border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text); padding: 12px 16px; border-radius: 8px;
+  font-family: inherit; font-size: 0.95rem; transition: border-color 0.2s;
+}
+.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--brand); }
+.contact-form textarea { resize: vertical; min-height: 110px; }
+
+/* ── Footer ── */
+footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 40px 24px; text-align: center; color: var(--text-dim); font-size: 0.9rem;
+}
+
+/* ── Interactive Features ── */
+.whatsapp-float {
+  position: fixed; bottom: 24px; right: 24px;
+  width: 60px; height: 60px; border-radius: 50%;
+  background: #25d366; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35); z-index: 100;
+  transition: transform 0.3s; text-decoration: none;
+}
+.whatsapp-float:hover { transform: scale(1.08); }
+
+.chatbot-toggle {
+  position: fixed; bottom: 24px; left: 24px;
+  width: 60px; height: 60px; border-radius: 50%;
+  background: var(--brand); color: #fff; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35); z-index: 100;
+  transition: transform 0.3s;
+}
+.chatbot-toggle:hover { transform: scale(1.08); }
+
+.chatbot-window {
+  position: fixed; bottom: 100px; left: 24px;
+  width: 360px; max-width: calc(100vw - 48px); height: 480px; max-height: calc(100vh - 140px);
+  background: var(--surface); border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px; display: none; flex-direction: column;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4); z-index: 100; overflow: hidden;
+}
+.chatbot-window.open { display: flex; animation: slideUp 0.25s ease-out; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+.chatbot-header {
+  background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+  padding: 16px 20px; display: flex; align-items: center; gap: 12px;
+}
+.chatbot-title { font-weight: 700; font-size: 0.95rem; }
+.chatbot-status { font-size: 0.75rem; opacity: 0.85; display: flex; align-items: center; gap: 4px; }
+.chatbot-status::before { content: '●'; color: #22c55e; }
+
+.chatbot-messages { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.chat-msg { padding: 10px 14px; border-radius: 14px; max-width: 85%; font-size: 0.9rem; }
+.chat-msg.bot { background: rgba(255,255,255,0.05); align-self: flex-start; border-bottom-left-radius: 4px; }
+.chat-msg.user { background: var(--brand); align-self: flex-end; border-bottom-right-radius: 4px; }
+
+.chatbot-quick-replies { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 12px; }
+.chatbot-quick-replies button {
+  background: rgba(37, 99, 235, 0.08); border: 1px solid rgba(37, 99, 235, 0.2);
+  color: #60a5fa; padding: 6px 12px; border-radius: 16px; font-size: 0.78rem;
+  cursor: pointer; transition: all 0.2s;
+}
+.chatbot-quick-replies button:hover { background: rgba(37, 99, 235, 0.15); }
+
+.chatbot-input { display: flex; gap: 8px; padding: 12px; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+.chatbot-input input {
+  flex: 1; background: rgba(11, 15, 25, 0.4); border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text); padding: 10px 14px; border-radius: 8px; font-size: 0.9rem;
+}
+.chatbot-input input:focus { outline: none; border-color: var(--brand); }
+.chatbot-input button {
+  background: var(--brand); color: #fff; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer;
+}
+
+.reveal { opacity: 0; transform: translateY(35px); }
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<!-- Navigation -->
+<nav>
+  <div class="logo">Service Auto <span>Ciprian</span></div>
+  <ul>
+    <li><a href="#servicii">Servicii</a></li>
+    <li><a href="#galerie">Galerie Foto</a></li>
+    <li><a href="#recenzii">Opinii Clienți</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="tel:0740000000" class="nav-cta">Solicită Programare</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div>
+    <h1 class="reveal">Reparații Auto Profesionale și Mentenanță</h1>
+    <p class="reveal">Soluții mecanice de încredere pentru autoturismul tău în Brașov. Diagnosticăm precis, reparăm durabil și garantăm siguranța fiecărui kilometru parcurs.</p>
+    <div class="hero-ctas reveal">
+      <a href="tel:0740000000" class="btn-primary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Sunați Acum
+      </a>
+      <a href="#contact" class="btn-secondary">Trimite Mesaj</a>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Strip -->
+<div class="stats reveal">
+  <div class="stat"><span class="num">10+</span><span class="label">Ani de Activitate</span></div>
+  <div class="stat"><span class="num">3500+</span><span class="label">Clienți Mulțumiți</span></div>
+  <div class="stat"><span class="num">4.8★</span><span class="label">Evaluare Recenzii</span></div>
+  <div class="stat"><span class="num">100%</span><span class="label">Piese cu Garanție</span></div>
+</div>
+
+<!-- Services Section -->
+<section id="servicii">
+  <h2 class="section-title reveal">Servicii Profesionale</h2>
+  <p class="section-subtitle reveal">Asigurăm intervenții auto prompte utilizând piese de schimb omologate și echipamente tehnice dedicate.</p>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      </div>
+      <h3>Mecanică Generală</h3>
+      <p>Reparații motoare, sisteme de transmisie, kituri de ambreiaj și înlocuire distribuții pentru o gamă largă de mărci auto.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      </div>
+      <h3>Revizii Periodice</h3>
+      <p>Schimb complet de ulei și filtre (aer, habitaclu, combustibil), verificarea fluidelor și resetarea intervalelor de service.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+      </div>
+      <h3>Diagnoză Computerizată</h3>
+      <p>Identificarea rapidă a erorilor stocate în modulele electronice, interpretarea parametrilor în timp real și ștergerea martorilor de bord.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      </div>
+      <h3>Suspensie și Direcție</h3>
+      <p>Înlocuire amortizoare, arcuri, brațe de suspensie, pivoți, capete de bară și bielete antiruliu pentru ținuta optimă de drum.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 17v.01M12 7v6"/></svg>
+      </div>
+      <h3>Sisteme de Frânare</h3>
+      <p>Schimb de plăcuțe și discuri de frână, înlocuire lichid de frână, etrieri și conducte aferente pentru siguranță maximă la oprire.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h3>Verificări Verificare ITP</h3>
+      <p>Pregătire tehnică completă înaintea inspecției tehnice periodice pentru a asigura conformitatea normelor legale.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery Section -->
+<section id="galerie">
+  <h2 class="section-title reveal">Activitatea din Atelier</h2>
+  <p class="section-subtitle reveal">Imagini reale din cadrul service-ului nostru — atenție la detalii și transparență totală.</p>
+  <div class="gallery">
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1486006920555-c77dce18193b?q=80&w=600" alt="Diagnoză și testare auto" loading="lazy">
+      <div class="gallery-caption">Diagnoză și analiză parametri computer de bord</div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1517524206127-48bbd363f3d7?q=80&w=600" alt="Reparații motor și componente" loading="lazy">
+      <div class="gallery-caption">Reparații complexe la grupul motopropulsor</div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?q=80&w=600" alt="Verificare sistem frânare" loading="lazy">
+      <div class="gallery-caption">Mentenanță și înlocuire elemente sistem frânare</div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?q=80&w=600" alt="Revizie tehnică completă" loading="lazy">
+      <div class="gallery-caption">Revizii periodice — filtre și fluide premium</div>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews Section -->
+<section id="recenzii">
+  <h2 class="section-title reveal">Ce Spun Clienții Noștri</h2>
+  <p class="section-subtitle reveal">Recenzii reale de la șoferi din Brașov care au ales serviciile noastre.</p>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Ciprian este un mecanic de nota 10. Mi-a explicat clar defecțiunea, piesele au sosit rapid, iar manopera a fost executată impecabil. Recomand cu încredere acest service auto!"</p>
+      <div class="review-author">
+        <div class="review-avatar">M</div>
+        <div class="review-author-info">
+          <span class="review-author-name">Marius Ionescu</span>
+          <span class="review-author-meta">Recenzie Google</span>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Prețuri corecte și transparență totală. Nu au adăugat costuri fictive pe deviz, ba chiar mi-au arătat piesele vechi înlocuite. Greu mai găsești un astfel de service autorizat în Brașov."</p>
+      <div class="review-author">
+        <div class="review-avatar">E</div>
+        <div class="review-author-info">
+          <span class="review-author-name">Elena R.</span>
+          <span class="review-author-meta">Recenzie Google</span>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Am apelat pentru o problemă la suspensie și un schimb de ulei. Programarea s-a respectat la minut, mașina a fost gata în aceeași zi. Un atelier curat și serios."</p>
+      <div class="review-author">
+        <div class="review-avatar">V</div>
+        <div class="review-author-info">
+          <span class="review-author-name">Vlad Nistor</span>
+          <span class="review-author-meta">Recenzie Google</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+  <h2 class="section-title reveal">Contact și Programări</h2>
+  <p class="section-subtitle reveal">Planifică vizita ta la service sau solicită o ofertă estimativă de preț.</p>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <a href="tel:0740000000" class="contact-item reveal">
+        <div class="contact-item-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div class="contact-item-text">
+          <span class="contact-item-label">Telefon Direct</span>
+          <span class="contact-item-value">0740 000 000</span>
+        </div>
+      </a>
+      <a href="https://wa.me/40740000000" class="contact-item reveal">
+        <div class="contact-item-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12.005 21.79h-.005a9.847 9.847 0 0 1-5.031-1.378l-.361-.214-3.741.981.999-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.334.101 11.892c0 2.096.549 4.14 1.595 5.945L0 24l6.335-1.652a12.062 12.062 0 0 0 5.71 1.447h.006c6.585 0 11.946-5.336 11.949-11.896 0-3.176-1.24-6.165-3.495-8.411"/></svg>
+        </div>
+        <div class="contact-item-text">
+          <span class="contact-item-label">Mesaj Rapid</span>
+          <span class="contact-item-value">Suport WhatsApp</span>
+        </div>
+      </a>
+      <div class="contact-item reveal">
+        <div class="contact-item-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div class="contact-item-text">
+          <span class="contact-item-label">Program de Lucru</span>
+          <span class="contact-item-value">Luni - Vineri: 08:00 - 17:00</span>
+        </div>
+      </div>
+      <a href="https://www.google.com/maps/place/Service+Auto+Ciprian/@45.6359398,25.6206031,15z" target="_blank" class="contact-item reveal">
+        <div class="contact-item-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="contact-item-text">
+          <span class="contact-item-label">Locație Atelier</span>
+          <span class="contact-item-value">Brașov, România</span>
+        </div>
+      </a>
+    </div>
+
+    <form class="contact-form reveal" onsubmit="handleFormSubmit(event)">
+      <div>
+        <label for="f-name">Nume Client</label>
+        <input id="f-name" type="text" required placeholder="Introduceți numele dumneavoastră">
+      </div>
+      <div>
+        <label for="f-phone">Număr de Telefon</label>
+        <input id="f-phone" type="tel" required placeholder="07xx xxx xxx">
+      </div>
+      <div>
+        <label for="f-msg">Problemă sau Solicitare</label>
+        <textarea id="f-msg" required placeholder="Ex: Doresc o programare pentru schimb plăcuțe frână și revizie ulei la un VW Golf 7..."></textarea>
+      </div>
+      <button type="submit" class="btn-primary" style="justify-content:center">Trimite Solicitarea</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> Service Auto Ciprian. Toate drepturile rezervate. Cod optimizat SEO.
+</footer>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/40740000000" class="whatsapp-float" aria-label="WhatsApp Contact">
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12.005 21.79h-.005a9.847 9.847 0 0 1-5.031-1.378l-.361-.214-3.741.981.999-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.334.101 11.892c0 2.096.549 4.14 1.595 5.945L0 24l6.335-1.652a12.062 12.062 0 0 0 5.71 1.447h.006c6.585 0 11.946-5.336 11.949-11.896 0-3.176-1.24-6.165-3.495-8.411"/></svg>
+</a>
+
+<!-- Chatbot -->
+<button class="chatbot-toggle" onclick="toggleChat()" aria-label="Asistent Tehnic Chat">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+</button>
+<div class="chatbot-window" id="chatbot-window">
+  <div class="chatbot-header">
+    <div>
+      <div class="chatbot-title">Asistent Tehnic Auto</div>
+      <div class="chatbot-status">Online — consultanță rapidă</div>
+    </div>
+  </div>
+  <div class="chatbot-messages" id="chat-messages">
+    <div class="chat-msg bot">Bună ziua! Sunt asistentul virtual Service Auto Ciprian. Cum vă pot ajuta astăzi cu informații legate de mașina dumneavoastră?</div>
+  </div>
+  <div class="chatbot-quick-replies" id="quick-replies">
+    <button onclick="sendQuick('Cât costă un schimb de ulei și filtre?')">Preț revizie completă</button>
+    <button onclick="sendQuick('Cât durează o diagnoză auto?')">Timp diagnoză computerizată</button>
+    <button onclick="sendQuick('Aveți locuri libere săptămâna aceasta?')">Disponibilitate programări</button>
+  </div>
+  <div class="chatbot-input">
+    <input type="text" id="chat-input" placeholder="Scrieți o întrebare..." onkeypress="if(event.key==='Enter')sendMessage()">
+    <button onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+<script>
+// ── Set Dynamic Year ──
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// ── GSAP Reveal Scroll Animations ──
+gsap.registerPlugin(ScrollTrigger);
+gsap.utils.toArray('.reveal').forEach(el => {
+  gsap.fromTo(el, 
+    { opacity: 0, y: 35 },
+    { opacity: 1, y: 0, duration: 0.75, ease: 'power2.out',
+      scrollTrigger: { trigger: el, start: 'top 88%' } }
+  );
+});
+
+// ── Chatbot Widget ──
+const CHAT_API_ENDPOINT = 'https://api.serviceautociprian.ro/chat'; 
+const CLIENT_IDENTIFIER = 'ciprian_auto_brasov_premium';
+let historyLogs = [];
+
+function toggleChat() {
+  const windowEl = document.getElementById('chatbot-window');
+  windowEl.classList.toggle('open');
+  if (windowEl.classList.contains('open')) document.getElementById('chat-input').focus();
+}
+
+function appendChatMsg(role, content) {
+  const msgContainer = document.getElementById('chat-messages');
+  const msgDiv = document.createElement('div');
+  msgDiv.className = 'chat-msg ' + (role === 'user' ? 'user' : 'bot');
+  msgDiv.textContent = content;
+  msgContainer.appendChild(msgDiv);
+  msgContainer.scrollTop = msgContainer.scrollHeight;
+  historyLogs.push({ role, content });
+}
+
+async function sendMessage() {
+  const textInput = document.getElementById('chat-input');
+  const msgText = textInput.value.trim();
+  if(!msgText) return;
+  textInput.value = '';
+  appendChatMsg('user', msgText);
+  document.getElementById('quick-replies').style.display = 'none';
+
+  try {
+    const response = await fetch(CHAT_API_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ client_id: CLIENT_IDENTIFIER, messages: historyLogs })
+    });
+    const result = await response.json();
+    appendChatMsg('assistant', result.reply || 'Am recepționat solicitarea dumneavoastră. Pentru un răspuns detaliat, un reprezentant vă poate contacta telefonic.');
+  } catch(e) {
+    setTimeout(() => {
+      appendChatMsg('assistant', 'Pentru programări rapide și prețuri exacte de manoperă, vă rugăm să ne contactați direct pe WhatsApp la numărul 0740 000 000.');
+    }, 400);
+  }
+}
+
+function sendQuick(replyText) {
+  document.getElementById('chat-input').value = replyText;
+  sendMessage();
+}
+
+// ── Form Lead Handler ──
+async function handleFormSubmit(event) {
+  event.preventDefault();
+  const leadData = {
+    name: document.getElementById('f-name').value,
+    phone: document.getElementById('f-phone').value,
+    message: document.getElementById('f-msg').value,
+    client_id: CLIENT_IDENTIFIER
+  };
+  
+  try {
+    await fetch('https://api.serviceautociprian.ro/leads', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(leadData)
+    });
+    alert('Vă mulțumim! Solicitarea a fost salvată în sistem, revenim rapid cu telefonul de confirmare.');
+    event.target.reset();
+  } catch(err) {
+    const fallbackWhatsappUrl = `https://wa.me/40740000000?text=${encodeURIComponent(`Bună ziua! Doresc o programare service auto. Nume: ${leadData.name}, Telefon: ${leadData.phone}. Solicitare: ${leadData.message}`)}`;
+    window.open(fallbackWhatsappUrl, '_blank');
+  }
+}
+</script>
+
+</body>
+</html>
